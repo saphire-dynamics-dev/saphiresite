@@ -1,0 +1,158 @@
+/* Main container */
+.about-container {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 24px 24px;
+    gap: 32px;
+  }
+  
+  /* Left side content */
+  .about-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .about-subtitle {
+    color: #6b7280;
+    font-weight: 500;
+  }
+  
+  .about-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.2;
+  }
+  
+  .about-description {
+    color: #4b5563;
+    line-height: 1.6;
+  }
+  
+  .explore-button {
+    margin-top: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 8px 24px;
+    color: #4b5563;
+    font-weight: 500;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    align-self: flex-start;
+  }
+  
+  .explore-button:hover {
+    background-color: #f3f4f6;
+  }
+  
+  /* Right side image */
+  .about-image-container {
+    width: 100%;
+    position: relative;
+    align-items: flex-end;
+  }
+  
+  .image-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+  }
+  
+  .laptop-image {
+    width: 50%;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    margin: 10px;
+  }
+  
+  /* Floating elements */
+  .floating-element {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .icon-content {
+    font-weight: bold;
+  }
+  
+  .mic-icon {
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    background-color: black;
+    border-radius: 50%;
+    transform: translate(-25%, -25%);
+    color: white;
+  }
+  
+  .d-icon {
+    right: 32px;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background-color: #d1d5db;
+    border-radius: 4px;
+    transform: translateY(-33%);
+    color: #4b5563;
+  }
+  
+  .c-icon {
+    right: 0;
+    top: 33%;
+    width: 48px;
+    height: 48px;
+    background-color: black;
+    border-radius: 50%;
+    transform: translateX(25%);
+    color: white;
+  }
+  
+  .r-icon {
+    left: 32px;
+    top: 33%;
+    width: 40px;
+    height: 40px;
+    background-color: #1f2937;
+    border-radius: 4px;
+    transform: translateX(-50%);
+    color: white;
+  }
+  
+  .g-icon {
+    right: 32px;
+    bottom: 32px;
+    width: 40px;
+    height: 40px;
+    background-color: black;
+    border-radius: 4px;
+    color: white;
+  }
+
+
+  
+  /* Media query for desktop */
+  @media (min-width: 768px) {
+    .about-container {
+      flex-direction: row;
+    }
+    
+    .about-content {
+      width: 50%;
+    }
+    
+    .about-image-container {
+      width: 50%;
+    }
+  }
