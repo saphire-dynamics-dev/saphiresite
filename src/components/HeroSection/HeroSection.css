@@ -309,4 +309,11 @@
       right: 50%;
       transform: translateX(40%);
     }
+
+    .carousel-container {
+        width: 950%;
+        max-width: 1200px;
+        margin: 130px auto 40px;
+        position: relative;
+      }
   }
