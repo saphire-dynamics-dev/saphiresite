@@ -98,3 +98,26 @@
     margin: 0 auto;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
+
+@media (max-width: 768px) {
+    .carousel-container {
+        width: 100%;
+        margin: 2rem 0;
+    }
+
+    .carousel-text-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .carousel-text-content p {
+        font-size: 1rem;
+    }
+
+    .carousel-slide img {
+        height: 300px;
+    }
+
+    .stationary-blur-overlay {
+        height: 300px;
+    }
+}

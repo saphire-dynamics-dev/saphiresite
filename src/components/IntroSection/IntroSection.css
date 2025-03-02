@@ -185,6 +185,19 @@
 
     .masonry-grid {
         grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .masonry-item {
+        transform: none !important;
+    }
+
+    .service-card {
+        height: auto;
+    }
+
+    .image-wrapper {
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
     }
 
     .intro-header h2 {

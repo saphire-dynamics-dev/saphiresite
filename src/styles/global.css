@@ -90,3 +90,28 @@ html {
     padding: var(--spacing-2xl) 0;
   }
 }
+
+/* New styles for mobile responsiveness */
+:root {
+    --header-height: 60px;
+    --banner-height: 30px;
+    --total-offset: calc(var(--header-height) + var(--banner-height));
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: var(--header-height); /* Adjusted for mobile where banner is hidden */
+    }
+
+    [id] {
+        scroll-margin-top: var(--header-height);
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .section {
+        padding: var(--spacing-xl) 0;
+    }
+}

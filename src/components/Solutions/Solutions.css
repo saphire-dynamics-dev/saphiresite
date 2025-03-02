@@ -109,10 +109,18 @@
 }
 
 @media (max-width: 768px) {
+    .solutions-grid {
+        padding: 3rem 1rem;
+    }
+
     .solutions-container {
         grid-template-columns: 1fr;
     }
-    
+
+    .solution-card {
+        min-height: auto;
+    }
+
     .solutions-title {
         font-size: 2rem;
     }
@@ -120,8 +128,7 @@
     .solution-card.large,
     .solution-card.medium,
     .solution-card.small {
-        grid-column: span 1;
-        grid-row: span 1;
-        min-height: auto;
+        grid-column: 1 / -1;
+        grid-row: auto;
     }
 }

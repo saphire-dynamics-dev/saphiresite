@@ -263,6 +263,30 @@
         padding: 2rem;
         margin: 1rem;
     }
+
+    .chat-modal {
+        width: 95%;
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    .contact-options {
+        flex-direction: column;
+    }
+
+    .qr-section {
+        padding: 1rem;
+    }
+
+    .placeholder-qr {
+        font-size: 100px;
+    }
+
+    .floating-chat-button {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.75rem 1rem;
+    }
 }
 
 .floating-chat-button {
