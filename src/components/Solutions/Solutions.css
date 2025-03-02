@@ -1,0 +1,127 @@
+.solutions-grid {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+    color: #1a1a1a;
+    position: relative;
+    overflow: hidden;
+    margin-top: 120px;
+}
+
+/* Add decorative circles */
+.solutions-grid::before,
+.solutions-grid::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.03;
+    background: #1a1a1a;
+    z-index: 0;
+}
+
+.solutions-grid::before {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+}
+
+.solutions-grid::after {
+    width: 600px;
+    height: 600px;
+    bottom: -200px;
+    left: -200px;
+}
+
+.solutions-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(45deg, #1a1a1a, #333333);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.solutions-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.solution-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    position: relative;
+}
+
+.solution-card.large {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 400px;
+}
+
+.solution-card.medium {
+    grid-column: span 1;
+    grid-row: span 2;
+    min-height: 400px;
+}
+
+.solution-card.small {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 200px;
+}
+
+.solution-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.solution-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #1a1a1a;
+}
+
+.solution-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+}
+
+.solution-description {
+    color: #4a4a4a;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .solutions-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .solutions-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .solutions-title {
+        font-size: 2rem;
+    }
+
+    .solution-card.large,
+    .solution-card.medium,
+    .solution-card.small {
+        grid-column: span 1;
+        grid-row: span 1;
+        min-height: auto;
+    }
+}

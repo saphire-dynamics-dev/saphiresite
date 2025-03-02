@@ -1,14 +1,20 @@
 // src/App.jsx
-import React from 'react';
+import React, { useState } from 'react';
+import { useIntersectionObserver } from './hooks/useIntersectionObserver';
+import ContactBanner from './components/ContactBanner/ContactBanner';
 import HomePage from './pages/HomePage/HomePage';
 import './styles/global.css';
 
-function App() {
-  return (
-    <div className="app">
-      <HomePage />
-    </div>
-  );
-}
+const App = () => {
+    const [showChatModal, setShowChatModal] = useState(false);
+    useIntersectionObserver();
+    
+    return (
+        <>
+            <ContactBanner />
+            <HomePage showChatModal={showChatModal} setShowChatModal={setShowChatModal} />
+        </>
+    );
+};
 
 export default App;

@@ -1,0 +1,65 @@
+.image-strip {
+    width: 100%;
+    background: #ffffff;
+    padding: 2rem 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.image-scroll {
+    display: flex;
+    gap: 2rem;
+    animation: scrollImages 40s linear infinite;
+    /* Remove width: 200% to prevent squishing */
+}
+
+.image-row {
+    display: flex;
+    gap: 2rem;
+    padding: 0 1rem;
+    flex-shrink: 0; /* Prevent images from shrinking */
+    min-width: 100%; /* Ensure full width */
+}
+
+.image-container {
+    flex: 0 0 280px; /* Fixed width, no growing or shrinking */
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    margin-right: 2rem; /* Add space between images */
+    background: #f8f9fa; /* Added background color */
+}
+
+.image-container:hover {
+    transform: translateY(-5px);
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02); /* Slight scale to prevent white edges */
+    transition: transform 0.3s ease;
+}
+
+.image-container:hover img {
+    transform: scale(1.1);
+}
+
+@keyframes scrollImages {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%); /* Only move one full width */
+    }
+}
+
+@media (max-width: 768px) {
+    .image-container {
+        flex: 0 0 250px;
+        height: 160px;
+    }
+}

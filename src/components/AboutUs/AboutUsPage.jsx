@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './AboutUsPage.css';
-import two from '../../assets/laptop3.jpg'
+import two from '../../assets/solutions1.jpg'
 import three from '../../assets/laptop5.jpg'
 
 const AboutUsPage = () => {
-
     return (
-        <>
+        <section id="about" className="about-section">
             <div className="about-container">
                 {/* Left Side Content */}
                 <div className="about-content">
@@ -63,7 +62,7 @@ const AboutUsPage = () => {
             
             {/* Auto-scrolling Carousel */}
             
-        </>
+        </section>
     );
 };
 
