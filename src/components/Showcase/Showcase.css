@@ -2,6 +2,7 @@
     padding: 4rem 0;
     background: #fafafa;
     margin-bottom: -1px;
+    width: 100vw;
 }
 
 .carousel-container {
@@ -119,5 +120,42 @@
 
     .stationary-blur-overlay {
         height: 300px;
+    }
+
+    .showcase-section {
+        padding: 2rem 0;
+    }
+
+    .carousel-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .carousel-wrapper {
+        border-radius: 0;
+    }
+
+    .carousel-slide img {
+        height: 250px;
+    }
+
+    .stationary-blur-overlay {
+        height: 250px;
+        border-radius: 0;
+    }
+
+    .carousel-text-content {
+        width: 90%;
+        padding: 1rem;
+    }
+
+    .carousel-text-content h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .carousel-text-content p {
+        font-size: 0.9rem;
+        line-height: 1.4;
     }
 }

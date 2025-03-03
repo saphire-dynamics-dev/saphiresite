@@ -5,6 +5,7 @@
     position: relative;
     overflow: hidden;
     margin-top: 120px;
+    width: 100vw;
 }
 
 /* Add decorative circles */
@@ -105,6 +106,11 @@
 @media (max-width: 1024px) {
     .solutions-container {
         grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .solution-card.large {
+        grid-column: span 2;
     }
 }
 
@@ -115,10 +121,12 @@
 
     .solutions-container {
         grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .solution-card {
         min-height: auto;
+        padding: 1.5rem;
     }
 
     .solutions-title {
@@ -130,5 +138,19 @@
     .solution-card.small {
         grid-column: 1 / -1;
         grid-row: auto;
+        min-height: auto;
+    }
+
+    .solution-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .solution-card-title {
+        font-size: 1.25rem;
+    }
+
+    .solution-description {
+        font-size: 0.9rem;
     }
 }

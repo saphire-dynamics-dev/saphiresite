@@ -10,15 +10,22 @@ html {
     scroll-margin-top: 120px; /* Match scroll-padding-top */
 }
 
+:root {
+    --container-padding-desktop: 2rem;
+    --container-padding-mobile: 1rem;
+    --section-spacing-desktop: 6rem;
+    --section-spacing-mobile: 3rem;
+}
+
 .container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  padding: 0 var(--container-padding-desktop);
 }
 
 .section {
-  padding: var(--spacing-3xl) 0;
+  padding: var(--section-spacing-desktop) 0;
 }
 
 .btn {
@@ -108,10 +115,26 @@ html {
     }
 
     .container {
-        padding: 0 1rem;
+        padding: 0 var(--container-padding-mobile);
     }
 
     .section {
-        padding: var(--spacing-xl) 0;
+        padding: var(--section-spacing-mobile) 0;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.75rem !important;
+    }
+
+    h3 {
+        font-size: 1.5rem !important;
+    }
+
+    p {
+        font-size: 1rem !important;
     }
 }

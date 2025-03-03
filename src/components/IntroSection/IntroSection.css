@@ -3,6 +3,7 @@
     background: #fafafa;
     position: relative;
     overflow: hidden;
+    width: 100vw;
 }
 
 .intro-container {
@@ -180,7 +181,34 @@
 
 @media (max-width: 768px) {
     .intro-section {
-        padding: 4rem 1rem;
+        padding: 3rem 1rem;
+    }
+
+    .masonry-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .service-card {
+        margin-bottom: 1rem;
+    }
+
+    .image-wrapper {
+        padding-bottom: 60%; /* Shorter height for mobile */
+    }
+
+    .service-content {
+        padding: 1rem;
+    }
+
+    .service-content h4 {
+        font-size: 1rem;
+    }
+
+    .tag {
+        font-size: 0.75rem;
+        padding: 0.15rem 0.5rem;
     }
 
     .masonry-grid {

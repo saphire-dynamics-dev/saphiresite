@@ -9,11 +9,11 @@ const AboutUsPage = () => {
             <div className="about-container">
                 {/* Left Side Content */}
                 <div className="about-content">
-                    <div className="about-subtitle">About Us</div>
+                    {/* <div className="about-subtitle">About Us</div> */}
 
                     <h1 className="about-title">
                         Discover Our <br />
-                        Comprehensive
+                        Principles
                     </h1>
 
                     <p className="about-description">

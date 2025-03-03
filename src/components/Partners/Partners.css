@@ -2,7 +2,7 @@
     padding: 3rem 0;
     background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
     margin-bottom: 0;
-    width: 100%;
+    width: 100vw;
     overflow: hidden;
 }
 
@@ -29,7 +29,7 @@
     grid-template-rows: repeat(2, 60px);
     gap: 1rem;
     width: 100%;
-    padding: 0.5rem;
+    padding: 1rem;
     align-items: stretch;
 }
 
@@ -43,6 +43,7 @@
     padding: 1rem;
     transition: all 0.3s ease;
     height: 100%;
+    overflow: hidden;
 }
 
 .partner-card:hover {
@@ -86,30 +87,64 @@
     .partners-grid {
         grid-template-columns: repeat(6, 1fr);
         grid-template-rows: repeat(2, 50px);
+        gap: 1rem;
     }
 }
 
 @media (max-width: 768px) {
     .partners-grid {
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: repeat(2, 45px);
+        display: flex;
+        flex-direction: row;
+        gap: 2rem; /* Increased gap */
+        padding: 1.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        align-items: center; /* Center items vertically */
+        animation: scrollMobile 25s linear infinite; /* Faster animation for mobile */
+    }
+
+    .partner-card {
+        flex: 0 0 140px; /* Fixed width */
+        width: 140px;
+        height: 70px;
+        min-width: 140px; /* Prevent shrinking */
+        scroll-snap-align: start;
+        padding: 0.75rem;
+        margin-right: 0.5rem; /* Add space between cards */
+    }
+
+    .partner-card:last-child {
+        margin-right: 1.5rem; /* Add extra space at the end */
     }
 
     .partner-card.large,
-    .partner-card.medium {
-        grid-row: span 1;
-        grid-column: span 1;
+    .partner-card.medium,
+    .partner-card.small {
+        width: 150px; /* Fixed width for all cards */
     }
 
-    .partner-card.large {
-        grid-column: span 2;
-        min-height: 120px;
+    .partner-name {
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .partners-grid::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .partners-grid {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 }
 
 @media (max-width: 480px) {
     .partners-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         grid-template-rows: repeat(2, 40px);
     }
 
@@ -117,5 +152,14 @@
     .partner-card.medium {
         grid-column: span 1;
         min-height: 120px;
+    }
+}
+
+@keyframes scrollMobile {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
     }
 }

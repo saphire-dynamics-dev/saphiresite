@@ -8,14 +8,16 @@
     margin: 0 auto;
     padding: 100px 24px 24px;
     gap: 32px;
+    width: 100vw;
   }
   
   /* Left side content */
   .about-content {
-    width: 100%;
+    width: 100vw;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    padding: 20px;
   }
   
   .about-subtitle {

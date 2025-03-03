@@ -3,6 +3,7 @@
     background: #fafafa;
     position: relative;
     overflow: hidden;
+    width: 100vw;
 }
 
 .testimonials-container {

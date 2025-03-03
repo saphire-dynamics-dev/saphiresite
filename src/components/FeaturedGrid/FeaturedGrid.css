@@ -2,6 +2,7 @@
     padding: 8rem 2rem;
     background: #ffffff;
     overflow: hidden;
+    width: 100vw;
 }
 
 .grid-container {

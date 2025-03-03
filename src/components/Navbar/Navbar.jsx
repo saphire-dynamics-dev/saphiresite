@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import './Navbar.css';
 
 const Navbar = ({ setShowChatModal }) => {
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -10,6 +13,15 @@ const Navbar = ({ setShowChatModal }) => {
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768);
+        };
+        
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     const scrollToSection = (id) => {
@@ -27,17 +39,30 @@ const Navbar = ({ setShowChatModal }) => {
             top: element.offsetTop - offset,
             behavior: 'smooth'
         });
+        
+        // Close menu after clicking
+        setIsMenuOpen(false);
     };
 
     const handleContactClick = () => {
         setShowChatModal(true);
+        setIsMenuOpen(false); // Close menu when opening chat
+    };
+
+    const toggleMenu = () => {
+        setIsMenuOpen(!isMenuOpen);
     };
 
     return (
         <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
             <div className="nav-content">
-                <div className="logo">SAPHIRE DYNAMIC SOLUTIONS</div>
-                <div className="nav-links">
+                <div className="logo">
+                    {isMobile ? "SAPHIRE" : "SAPHIRE DYNAMIC SOLUTIONS"}
+                </div>
+                <button className="mobile-menu-btn" onClick={toggleMenu}>
+                    {isMenuOpen ? <FaTimes /> : <FaBars />}
+                </button>
+                <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
                     <button onClick={() => scrollToSection('solutions')}>Solutions</button>
                     <button onClick={() => scrollToSection('features')}>Features</button>
                     <button onClick={() => scrollToSection('intro')}>About</button>
