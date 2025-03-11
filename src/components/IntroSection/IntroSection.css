@@ -56,7 +56,13 @@
 .masonry-item {
     break-inside: avoid;
     margin-bottom: 1.5rem;
-    height: auto; /* Remove fixed height */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    text-decoration: none !important;
+}
+
+.masonry-item:hover {
+    transform: translateY(-5px);
 }
 
 .masonry-item.large {
@@ -69,6 +75,8 @@
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03); /* Lighter shadow */
     transition: transform 0.3s ease;
+    height: 100%;
+    width: 100%;
 }
 
 .service-card:hover {
@@ -100,21 +108,46 @@
 .overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.2); /* More transparent overlay */
+    background: rgba(0, 0, 0, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.overlay-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.view-text {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
 }
 
 .service-card:hover .overlay {
     opacity: 1;
 }
 
+.service-card:hover .view-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .service-icon {
-    font-size: 2rem; /* Reduced from 2.5rem */
+    font-size: 2.5rem;
     color: white;
+    margin-bottom: 0.5rem;
 }
 
 .service-content {

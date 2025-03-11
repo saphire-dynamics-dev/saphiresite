@@ -1,0 +1,441 @@
+{
+    "services": [
+        {
+            "id": "web-development",
+            "title": "Web Development",
+            "imagePath": "laptop3.jpg",
+            "tags": ["Custom Solutions", "Modern Tech"],
+            "shortDescription": "Custom web solutions that drive digital transformation.",
+            "fullDescription": "We create powerful, scalable web applications and websites that help businesses establish a strong digital presence. Our solutions are built with the latest technologies and best practices to ensure optimal performance, security, and user experience.",
+            "features": [
+                "Responsive Design",
+                "E-commerce Solutions",
+                "CMS Development",
+                "Web Applications"
+            ],
+            "technologies": ["React", "Node.js", "MongoDB", "AWS"],
+            "industries": [
+                "E-commerce",
+                "FinTech",
+                "Healthcare",
+                "Education",
+                "Real Estate"
+            ],
+            "packages": {
+                "basic": {
+                    "name": "Starter Website",
+                    "includes": [
+                        "5-7 Pages",
+                        "Mobile Responsive",
+                        "Basic SEO",
+                        "Contact Form"
+                    ]
+                },
+                "professional": {
+                    "name": "Business Solution",
+                    "includes": [
+                        "Custom Design",
+                        "CMS Integration",
+                        "Advanced SEO",
+                        "Analytics Integration",
+                        "E-commerce Features"
+                    ]
+                },
+                "enterprise": {
+                    "name": "Enterprise Platform",
+                    "includes": [
+                        "Custom Web Application",
+                        "API Integration",
+                        "Advanced Security",
+                        "Database Solutions",
+                        "Scalable Architecture"
+                    ]
+                }
+            },
+            "process": [
+                "Requirements Analysis",
+                "UI/UX Design",
+                "Development",
+                "Testing",
+                "Deployment",
+                "Maintenance"
+            ],
+            "benefits": [
+                "Increased Online Visibility",
+                "Higher Conversion Rates",
+                "Improved User Experience",
+                "Better Brand Representation",
+                "24/7 Business Presence"
+            ]
+        },
+        {
+            "id": "app-development",
+            "title": "App Development",
+            "imagePath": "app1.jpg",
+            "tags": ["iOS", "Android"],
+            "shortDescription": "Native and cross-platform mobile solutions.",
+            "fullDescription": "We develop innovative mobile applications that help businesses connect with their users across all platforms. Our team specializes in creating intuitive, high-performance apps that deliver exceptional user experiences.",
+            "features": [
+                "iOS Development",
+                "Android Development",
+                "Cross-platform Apps",
+                "App Maintenance"
+            ],
+            "technologies": ["React Native", "Flutter", "Swift", "Kotlin"],
+            "industries": [
+                "Retail",
+                "Healthcare",
+                "Entertainment",
+                "Logistics",
+                "Social Media"
+            ],
+            "packages": {
+                "basic": {
+                    "name": "MVP Development",
+                    "includes": [
+                        "Core Features",
+                        "Basic UI",
+                        "Single Platform",
+                        "Basic Analytics"
+                    ]
+                },
+                "professional": {
+                    "name": "Full App Solution",
+                    "includes": [
+                        "Custom Design",
+                        "Multiple Platforms",
+                        "Advanced Features",
+                        "API Integration",
+                        "Analytics Dashboard"
+                    ]
+                },
+                "enterprise": {
+                    "name": "Enterprise Mobile Suite",
+                    "includes": [
+                        "Custom Enterprise Solution",
+                        "Advanced Security",
+                        "Multiple Apps Integration",
+                        "Scalable Backend",
+                        "Admin Dashboard"
+                    ]
+                }
+            },
+            "process": [
+                "Market Research",
+                "App Strategy",
+                "UI/UX Design",
+                "Development",
+                "Testing",
+                "App Store Submission"
+            ],
+            "benefits": [
+                "Enhanced User Engagement",
+                "Improved Customer Service",
+                "Increased Brand Loyalty",
+                "Better Market Reach",
+                "Revenue Growth"
+            ]
+        },
+        {
+            "id": "cloud",
+            "title": "Cloud Solutions",
+            "imagePath": "cloud1.jpg",
+            "tags": ["Professional", "Expert"],
+            "shortDescription": "Scalable cloud infrastructure solutions.",
+            "fullDescription": "We provide comprehensive cloud solutions that help businesses scale efficiently, reduce operational costs, and maintain robust security. Our expertise spans across major cloud platforms to deliver reliable and flexible infrastructure.",
+            "features": [
+                "Cloud Migration",
+                "Infrastructure Management",
+                "Security Solutions",
+                "Scalability Planning",
+                "24/7 Monitoring",
+                "Disaster Recovery"
+            ],
+            "technologies": ["AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform"],
+            "industries": [
+                "E-commerce",
+                "Healthcare",
+                "Financial Services",
+                "Manufacturing",
+                "Technology"
+            ],
+            "packages": {
+                "basic": {
+                    "name": "Starter Cloud",
+                    "includes": [
+                        "Basic Infrastructure Setup",
+                        "Cloud Migration",
+                        "Basic Monitoring",
+                        "Security Essentials"
+                    ]
+                },
+                "professional": {
+                    "name": "Business Cloud",
+                    "includes": [
+                        "Advanced Infrastructure",
+                        "Auto-scaling Setup",
+                        "24/7 Monitoring",
+                        "Advanced Security",
+                        "Backup Solutions"
+                    ]
+                },
+                "enterprise": {
+                    "name": "Enterprise Cloud",
+                    "includes": [
+                        "Custom Architecture",
+                        "Multi-cloud Strategy",
+                        "Advanced Analytics",
+                        "Dedicated Support",
+                        "Disaster Recovery"
+                    ]
+                }
+            },
+            "process": [
+                "Assessment",
+                "Strategy Development",
+                "Migration Planning",
+                "Implementation",
+                "Testing",
+                "Monitoring"
+            ],
+            "benefits": [
+                "Cost Optimization",
+                "Improved Scalability",
+                "Enhanced Security",
+                "Better Performance",
+                "Business Continuity"
+            ]
+        },
+        {
+            "id": "graphics",
+            "title": "Graphics Design",
+            "imagePath": "graphic1.jpg",
+            "tags": ["Professional", "Expert"],
+            "shortDescription": "Creative visual design solutions.",
+            "fullDescription": "Our graphic design team creates compelling visual content that strengthens your brand identity and engages your audience. We combine creativity with strategic thinking to deliver designs that make an impact.",
+            "features": [
+                "Brand Identity Design",
+                "UI/UX Design",
+                "Print Design",
+                "Digital Marketing Assets",
+                "Motion Graphics",
+                "Illustration"
+            ],
+            "technologies": [
+                "Adobe Creative Suite",
+                "Figma",
+                "Sketch",
+                "After Effects",
+                "Blender",
+                "Cinema 4D"
+            ],
+            "industries": [
+                "Retail",
+                "Entertainment",
+                "Education",
+                "Real Estate",
+                "Food & Beverage"
+            ],
+            "packages": {
+                "basic": {
+                    "name": "Brand Starter",
+                    "includes": [
+                        "Logo Design",
+                        "Business Cards",
+                        "Basic Style Guide",
+                        "Social Media Templates"
+                    ]
+                },
+                "professional": {
+                    "name": "Brand Professional",
+                    "includes": [
+                        "Complete Brand Identity",
+                        "Marketing Materials",
+                        "Website Design",
+                        "Social Media Kit",
+                        "Print Materials"
+                    ]
+                },
+                "enterprise": {
+                    "name": "Brand Enterprise",
+                    "includes": [
+                        "Custom Brand Strategy",
+                        "Full Brand Guidelines",
+                        "Motion Graphics",
+                        "Campaign Design",
+                        "Ongoing Support"
+                    ]
+                }
+            },
+            "process": [
+                "Discovery",
+                "Concept Development",
+                "Design Creation",
+                "Revision",
+                "Finalization",
+                "Delivery"
+            ],
+            "benefits": [
+                "Strong Brand Identity",
+                "Increased Recognition",
+                "Better Engagement",
+                "Professional Image",
+                "Consistent Branding"
+            ]
+        },
+        {
+            "id": "marketing",
+            "title": "Digital Marketing",
+            "imagePath": "marketing1.jpg",
+            "tags": ["Professional", "Expert"],
+            "shortDescription": "Strategic digital marketing solutions.",
+            "fullDescription": "We deliver comprehensive digital marketing strategies that drive growth, increase visibility, and generate measurable results for your business in the digital space.",
+            "features": [
+                "SEO Optimization",
+                "Social Media Management",
+                "Content Marketing",
+                "Email Campaigns",
+                "PPC Advertising",
+                "Analytics & Reporting"
+            ],
+            "technologies": [
+                "Google Analytics",
+                "SEMrush",
+                "HubSpot",
+                "Meta Ads",
+                "Mailchimp",
+                "Google Ads"
+            ],
+            "industries": [
+                "E-commerce",
+                "B2B Services",
+                "Healthcare",
+                "Real Estate",
+                "Education"
+            ],
+            "packages": {
+                "basic": {
+                    "name": "Digital Starter",
+                    "includes": [
+                        "Basic SEO Setup",
+                        "Social Media Setup",
+                        "Monthly Reports",
+                        "Basic Content Strategy"
+                    ]
+                },
+                "professional": {
+                    "name": "Digital Growth",
+                    "includes": [
+                        "Advanced SEO",
+                        "Social Media Management",
+                        "Content Creation",
+                        "Email Marketing",
+                        "PPC Campaigns"
+                    ]
+                },
+                "enterprise": {
+                    "name": "Digital Complete",
+                    "includes": [
+                        "Full Marketing Strategy",
+                        "Multi-channel Campaigns",
+                        "Custom Analytics",
+                        "Priority Support",
+                        "ROI Optimization"
+                    ]
+                }
+            },
+            "process": [
+                "Market Analysis",
+                "Strategy Development",
+                "Campaign Setup",
+                "Implementation",
+                "Monitoring",
+                "Optimization"
+            ],
+            "benefits": [
+                "Increased Visibility",
+                "Higher Conversion Rates",
+                "Better ROI",
+                "Market Insights",
+                "Brand Growth"
+            ]
+        },
+        {
+            "id": "training",
+            "title": "IT Training",
+            "imagePath": "training1.jpg",
+            "tags": ["Professional", "Expert"],
+            "shortDescription": "Comprehensive technology training programs.",
+            "fullDescription": "Our IT training programs are designed to equip individuals and teams with the latest technical skills and knowledge needed in today's digital world. We offer hands-on, practical learning experiences.",
+            "features": [
+                "Custom Curricula",
+                "Hands-on Projects",
+                "Live Sessions",
+                "Industry Certification",
+                "Practice Labs",
+                "Assessment Tools"
+            ],
+            "technologies": [
+                "Web Development",
+                "Mobile Development",
+                "Cloud Computing",
+                "DevOps",
+                "Data Science",
+                "Cybersecurity"
+            ],
+            "industries": [
+                "Corporate",
+                "Education",
+                "Government",
+                "Startups",
+                "Non-profit"
+            ],
+            "packages": {
+                "basic": {
+                    "name": "Starter Training",
+                    "includes": [
+                        "Basic Course Access",
+                        "Online Resources",
+                        "Practice Exercises",
+                        "Basic Support"
+                    ]
+                },
+                "professional": {
+                    "name": "Professional Training",
+                    "includes": [
+                        "Advanced Courses",
+                        "Live Sessions",
+                        "Project Reviews",
+                        "Certification Prep",
+                        "Career Guidance"
+                    ]
+                },
+                "enterprise": {
+                    "name": "Enterprise Training",
+                    "includes": [
+                        "Custom Training Plans",
+                        "On-site Training",
+                        "Team Assessments",
+                        "Dedicated Mentor",
+                        "Ongoing Support"
+                    ]
+                }
+            },
+            "process": [
+                "Needs Assessment",
+                "Curriculum Design",
+                "Training Delivery",
+                "Practice Sessions",
+                "Assessment",
+                "Certification"
+            ],
+            "benefits": [
+                "Skill Enhancement",
+                "Career Growth",
+                "Practical Experience",
+                "Industry Recognition",
+                "Continuous Learning"
+            ]
+        }
+    ]
+}

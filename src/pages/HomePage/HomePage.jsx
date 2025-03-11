@@ -1,5 +1,5 @@
 // src/pages/HomePage/HomePage.jsx
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import HeroSection from "../../components/HeroSection/HeroSection";
 import IntroSection from "../../components/IntroSection/IntroSection";
@@ -13,21 +13,33 @@ import Contact from "../../components/Contact/Contact";
 import Testimonials from "../../components/Testimonials/Testimonials";
 
 const HomePage = ({ showChatModal, setShowChatModal }) => {
-  return (
-    <div className="home-page">
-      <Navbar setShowChatModal={setShowChatModal} />
-      <HeroSection />
-      <IntroSection />
-      <Solutions />
-      <FeaturedGrid />
-      <Testimonials />
-      <AboutUsPage />
-      <Partners />
-      <Showcase />
-      <Contact showModal={showChatModal} setShowModal={setShowChatModal} />
-      <Footer />
-    </div>
-  );
+    useEffect(() => {
+        // Reset scroll position
+        window.scrollTo(0, 0);
+        
+        // Dispatch custom event to trigger re-observation
+        document.dispatchEvent(new CustomEvent('routeChange'));
+        
+        // Reset animations by removing is-visible class
+        const elements = document.querySelectorAll('.fade-in-section');
+        elements.forEach(el => el.classList.remove('is-visible'));
+    }, []);
+
+    return (
+        <div className="home-page">
+            <Navbar setShowChatModal={setShowChatModal} />
+            <HeroSection />
+            <IntroSection />
+            <Solutions />
+            <FeaturedGrid />
+            <Testimonials />
+            <AboutUsPage />
+            <Partners />
+            <Showcase />
+            <Contact showModal={showChatModal} setShowModal={setShowChatModal} />
+            <Footer />
+        </div>
+    );
 };
 
 export default HomePage;
