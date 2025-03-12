@@ -4,13 +4,13 @@ import './Partners.css';
 const Partners = () => {
     const partners = [
         { id: 1, name: 'Kastlea', size: 'large' },
-        { id: 2, name: 'Poor and Kairos', size: 'medium' },
+        { id: 2, name: 'Spoor and Kairos', size: 'medium' },
         { id: 3, name: 'FCE Zaria', size: 'medium' },
         { id: 4, name: 'FEC-PR', size: 'small' },
         { id: 5, name: 'Remita', size: 'medium' },
-        { id: 6, name: 'Crafters', size: 'small' },
+        { id: 6, name: 'Crafters Tentacles', size: 'small' },
         { id: 7, name: 'VIO', size: 'medium' },
-        { id: 8, name: 'Partner 8', size: 'small' }
+        { id: 8, name: 'Lengus', size: 'small' }
     ];
 
     return (

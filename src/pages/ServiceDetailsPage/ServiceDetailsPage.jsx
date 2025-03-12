@@ -12,6 +12,29 @@ const ServiceDetailsPage = () => {
         window.scrollTo(0, 0);
     }, []);
 
+    const processSteps = [
+        {
+            number: '01',
+            title: 'Discovery',
+            description: 'Initial consultation to understand your needs'
+        },
+        {
+            number: '02',
+            title: 'Planning',
+            description: 'Detailed project scope and timeline development'
+        },
+        {
+            number: '03',
+            title: 'Implementation',
+            description: 'Executing the solution with regular updates'
+        },
+        {
+            number: '04',
+            title: 'Review',
+            description: 'Quality assurance and feedback integration'
+        }
+    ];
+
     if (!service) {
         return (
             <div className="service-not-found">
@@ -106,24 +129,24 @@ const ServiceDetailsPage = () => {
                     </section>
                 )}
 
-                {service.process && (
-                    <section className="process-section">
-                        <h2><FaTools /> Our Process</h2>
+                <section className="process-section">
+                    <div className="process-container">
+                        <h2>Our Process</h2>
                         <div className="process-steps">
-                            {service.process.map((step, index) => (
+                            {processSteps.map((step, index) => (
                                 <div key={index} className="process-step">
-                                    <div className="step-number">{index + 1}</div>
-                                    <h3>{step}</h3>
+                                    <span className="step-number">{step.number}</span>
+                                    <h3 className="step-title">{step.title}</h3>
+                                    <p className="step-description">{step.description}</p>
                                 </div>
                             ))}
                         </div>
-                    </section>
-                )}
+                    </div>
+                </section>
 
                 <section className="cta-section">
                     <h2>Ready to Get Started?</h2>
-                    <p>Let's discuss how we can help transform your business</p>
-                    <button className="cta-button">Contact Us</button>
+                    <p>Contact us now and let's discuss how we can help transform your business  :)</p>
                 </section>
             </div>
         </div>

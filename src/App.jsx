@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage/HomePage';
 import ServiceDetailsPage from './pages/ServiceDetailsPage/ServiceDetailsPage';
 import PortfolioPage from './pages/Portfolio/PortfolioPage';
 import Navbar from './components/Navbar/Navbar';
+import Contact from './components/Contact/Contact';
 import './styles/global.css';
 
 const App = () => {
@@ -23,6 +24,7 @@ const App = () => {
                     <Route path="/services/:serviceId" element={<ServiceDetailsPage />} />
                     <Route path="/portfolio" element={<PortfolioPage />} />
                 </Routes>
+                <Contact showModal={showChatModal} setShowModal={setShowChatModal} />
             </div>
         </BrowserRouter>
     );

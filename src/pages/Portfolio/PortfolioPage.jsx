@@ -22,10 +22,38 @@ const projects = [
         category: "design",
         color: "#96CEB4",
         description: "Corporate branding project"
+    },
+    {
+        id: 7,
+        title: "Social Media Campaign",
+        category: "graphics",
+        color: "#FFB6C1",
+        description: "Brand identity and social media designs"
+    },
+    {
+        id: 8,
+        title: "Corporate Training",
+        category: "training",
+        color: "#98FB98",
+        description: "Technical skills development program"
+    },
+    {
+        id: 9,
+        title: "Marketing Materials",
+        category: "graphics",
+        color: "#87CEEB",
+        description: "Print and digital marketing assets"
+    },
+    {
+        id: 10,
+        title: "Dev Bootcamp",
+        category: "training",
+        color: "#DDA0DD",
+        description: "Intensive coding bootcamp program"
     }
 ];
 
-const categories = ["all", "web", "mobile", "design"];
+const categories = ["all", "web", "mobile", "design", "cloud", "graphics", "training"];
 
 const PortfolioPage = () => {
     const [activeCategory, setActiveCategory] = useState("all");

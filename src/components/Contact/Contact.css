@@ -355,6 +355,14 @@
     .qr-section {
         padding: 1rem;
     }
+
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Add smooth scrolling to modal */
@@ -452,6 +460,7 @@
 
 .contact-form {
     flex: 1;
+    margin-bottom: 2rem;
 }
 
 .divider {
@@ -551,5 +560,51 @@
     .divider::after {
         width: 100%;
         height: 1px;
+    }
+}
+
+.chat-modal {
+    width: 95%;
+    max-width: 1200px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.contact-method {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-method:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.map-container {
+    border-radius: 12px;
+    overflow: hidden;
+    height: 300px;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
     }
 }

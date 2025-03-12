@@ -191,32 +191,62 @@
     color: #0066cc;
 }
 
+.process-section {
+    padding: 4rem 2rem;
+    background: #fafafa;
+}
+
+.process-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
 .process-steps {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
-    margin-top: 2rem;
-    position: relative;
-    padding: 2rem 0;
+    margin-top: 3rem;
 }
 
 .process-step {
-    flex: 1;
-    text-align: center;
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .step-number {
-    width: 40px;
-    height: 40px;
-    background: #0066cc;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1rem;
+    font-size: 3rem;
     font-weight: bold;
+    color: rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.step-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1rem 0;
+    color: #1a1a1a;
+    position: relative;
+    z-index: 1;
+}
+
+.step-description {
+    color: #666;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+.process-step:hover {
+    transform: translateY(-5px);
 }
 
 @media (max-width: 768px) {
@@ -244,5 +274,45 @@
 
     .features-grid {
         grid-template-columns: 1fr;
+    }
+
+    .process-section {
+        padding: 2rem 1rem;
+    }
+
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .process-step {
+        padding: 1.5rem;
+    }
+
+    .step-number {
+        font-size: 2.5rem;
+        top: 0.5rem;
+        right: 0.5rem;
+    }
+
+    .step-title {
+        font-size: 1.1rem;
+        margin: 0.5rem 0;
+    }
+
+    .step-description {
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .process-section {
+        overflow-x: hidden;
     }
 }
