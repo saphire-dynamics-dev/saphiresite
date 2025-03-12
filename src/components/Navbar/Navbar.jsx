@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import servicesData from '../../data/services.json';
 import Button from '../Button/Button';
 import './Navbar.css';
@@ -16,6 +16,8 @@ import seven from '../../assets/training1.jpg';
 const Navbar = ({ setShowChatModal }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const navigate = useNavigate();
+    const location = useLocation();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -45,6 +47,26 @@ const Navbar = ({ setShowChatModal }) => {
         setShowChatModal(true);
     };
 
+    const handleSectionNavigation = (sectionId) => {
+        if (location.pathname === '/') {
+            // If already on homepage, just scroll
+            scrollToSection(sectionId);
+        } else {
+            // If on another page, navigate to home first then scroll
+            navigate('/', { state: { scrollTo: sectionId } });
+        }
+        setIsMobileMenuOpen(false);
+    };
+
+    // Listen for navigation state and scroll if needed
+    useEffect(() => {
+        if (location.pathname === '/' && location.state?.scrollTo) {
+            setTimeout(() => {
+                scrollToSection(location.state.scrollTo);
+            }, 100); // Small delay to ensure DOM is ready
+        }
+    }, [location]);
+
     const imageMap = {
         'laptop3.jpg': two,
         'cloud1.jpg': three,
@@ -55,10 +77,10 @@ const Navbar = ({ setShowChatModal }) => {
     };
 
     const homeLinks = [
-        { id: 'solutions', title: 'Solutions', action: () => scrollToSection('solutions') },
-        { id: 'features', title: 'Features', action: () => scrollToSection('features') },
-        { id: 'intro', title: 'About', action: () => scrollToSection('intro') },
-        { id: 'partners', title: 'Partners', action: () => scrollToSection('partners') }
+        { id: 'solutions', title: 'Solutions' },
+        { id: 'features', title: 'Features' },
+        { id: 'intro', title: 'About' },
+        { id: 'partners', title: 'Partners' }
     ];
 
     return (
@@ -78,15 +100,12 @@ const Navbar = ({ setShowChatModal }) => {
 
                 <div className={`nav-links ${isMobileMenuOpen ? 'active' : ''}`}>
                     <div className="nav-item dropdown">
-                        <span className="dropdown-trigger">Home</span>
+                        <Link to="/" className="dropdown-trigger">Home</Link>
                         <div className="dropdown-menu">
                             {homeLinks.map((link) => (
                                 <button
                                     key={link.id}
-                                    onClick={() => {
-                                        link.action();
-                                        setIsMobileMenuOpen(false);
-                                    }}
+                                    onClick={() => handleSectionNavigation(link.id)}
                                     className="dropdown-item"
                                 >
                                     <span className="service-title">{link.title}</span>
