@@ -134,18 +134,34 @@
 .navbar-menu-toggle {
     display: none;
     flex-direction: column;
-    justify-content: space-between;
-    width: 24px;
-    height: 18px;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    position: relative;
     cursor: pointer;
+    z-index: 100;
 }
 
 .navbar-menu-toggle span {
     display: block;
+    width: 24px;
     height: 2px;
-    width: 100%;
-    background-color: var(--primary-color);
-    transition: all var(--transition-normal);
+    background: #1a1a1a;
+    margin: 2px 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.navbar-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
 }
 
 @media (max-width: 768px) {

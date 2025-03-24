@@ -99,7 +99,10 @@ const Navbar = ({ setShowChatModal }) => {
                     </Link>
                 </div>
 
-                <div className="navbar-menu-toggle" onClick={toggleMobileMenu}>
+                <div 
+                    className={`navbar-menu-toggle ${isMobileMenuOpen ? 'active' : ''}`} 
+                    onClick={toggleMobileMenu}
+                >
                     <span></span>
                     <span></span>
                     <span></span>
