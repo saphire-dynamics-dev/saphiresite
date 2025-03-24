@@ -619,6 +619,26 @@
     gap: 0.5rem;
     border-radius: 30px;
     z-index: 1000;
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chat-icon {
+    font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .contact-button {
+        padding: 1rem;
+        border-radius: 50%;
+    }
+    
+    .button-text {
+        display: none;
+    }
 }
 
 .contact-button .chat-icon {

@@ -43,8 +43,12 @@ const Navbar = ({ setShowChatModal }) => {
         }
     };
 
-    const handleContactClick = () => {
+    const handleContactClick = (e) => {
+        e.preventDefault();
         setShowChatModal(true);
+        if (isMobileMenuOpen) {
+            setIsMobileMenuOpen(false);
+        }
     };
 
     const handleSectionNavigation = (sectionId) => {
@@ -151,7 +155,11 @@ const Navbar = ({ setShowChatModal }) => {
                         </div>
                     </div>
                     <Link to="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Portfolio</Link>
-                    <button className="contact-btn" onClick={handleContactClick}>
+                    <button 
+                        className="contact-btn" 
+                        onClick={handleContactClick}
+                        type="button"
+                    >
                         Contact Us
                     </button>
                 </div>

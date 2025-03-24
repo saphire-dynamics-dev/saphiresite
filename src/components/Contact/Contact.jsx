@@ -4,7 +4,12 @@ import './Contact.css';
 
 const Contact = ({ handleClick }) => {
     return (
-        <button className="contact-button" onClick={handleClick}>
+        <button 
+            className="contact-button" 
+            onClick={handleClick}
+            type="button"
+            aria-label="Contact Us"
+        >
             <span className="chat-icon"><FaComment /></span>
             <span className="button-text">Contact Us</span>
         </button>
