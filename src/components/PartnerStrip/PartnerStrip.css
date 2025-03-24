@@ -104,17 +104,39 @@
         transform: translateX(0);
     }
     100% {
-        transform: translateX(-50%);
+        transform: translateX(calc(-100% - 2rem)); /* Adjust for new spacing */
     }
 }
 
 @media (max-width: 768px) {
     .partner-strip {
         height: 60px; /* Increased from 50px */
+        width: 100vw;
     }
 
     .partner-logo {
         flex: 0 0 160px; /* Increased from 120px */
         height: 50px; /* Increased from 40px */
+        margin: 0 1rem; /* Reduced margin */
+    }
+
+    .partner-logo.large {
+        width: 200px; /* Reduced size */
+        height: 60px;
+    }
+
+    .partner-logo.medium {
+        width: 180px;
+        height: 55px;
+    }
+
+    .partner-logo.small {
+        width: 160px;
+        height: 50px;
+    }
+
+    .strip-content {
+        animation: scrollStrip 20s linear infinite; /* Reduced from 40s to 20s */
+        gap: 2rem; /* Reduced gap */
     }
 }
