@@ -608,3 +608,38 @@
         grid-template-columns: 1fr;
     }
 }
+
+.contact-button {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 30px;
+    z-index: 1000;
+}
+
+.contact-button .chat-icon {
+    font-size: 1.25rem;
+}
+
+.contact-button .button-text {
+    display: inline;
+}
+
+@media (max-width: 768px) {
+    .contact-button {
+        padding: 1rem;
+        border-radius: 50%;
+    }
+
+    .contact-button .button-text {
+        display: none;
+    }
+
+    .contact-button .chat-icon {
+        margin: 0;
+    }
+}

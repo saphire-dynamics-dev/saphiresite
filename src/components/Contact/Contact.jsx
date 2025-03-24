@@ -1,8 +1,17 @@
 import React, { useState } from 'react';
-import { FaComments, FaTimes, FaEnvelope, FaSlack, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaComments, FaTimes, FaEnvelope, FaSlack, FaMapMarkerAlt, FaComment } from 'react-icons/fa';
 import './Contact.css';
 
-const Contact = ({ showModal, setShowModal }) => {
+const Contact = ({ handleClick }) => {
+    return (
+        <button className="contact-button" onClick={handleClick}>
+            <span className="chat-icon"><FaComment /></span>
+            <span className="button-text">Contact Us</span>
+        </button>
+    );
+};
+
+const ContactModal = ({ showModal, setShowModal }) => {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -43,10 +52,6 @@ const Contact = ({ showModal, setShowModal }) => {
 
     return (
         <>
-            <button className="floating-chat-button" onClick={() => setShowModal(true)}>
-                <FaComments /> Contact Us
-            </button>
-
             {showModal && (
                 <div className="chat-modal-overlay">
                     <div className="chat-modal">
