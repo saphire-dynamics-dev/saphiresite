@@ -127,7 +127,14 @@
 
 @media (max-width: 768px) {
     .portfolio-page {
-        padding: 6rem 0;
+        padding: 6rem 1rem;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .portfolio-header {
+        padding: 1rem;
+        margin-bottom: 2rem;
     }
 
     .portfolio-header h1 {
@@ -140,6 +147,40 @@
 
     .portfolio-grid {
         grid-template-columns: 1fr;
-        padding: 0 1rem;
+        gap: 1rem;
+        padding: 0 0.5rem;
+        width: calc(100% - 1rem);
+        margin: 0 auto;
+    }
+
+    .portfolio-image {
+        padding-bottom: 66.67%; /* Maintain 3:2 aspect ratio */
+    }
+
+    .portfolio-overlay {
+        padding: 1rem;
+    }
+
+    .portfolio-overlay h3 {
+        font-size: 1.2rem;
+    }
+
+    .portfolio-overlay p {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .portfolio-page {
+        padding: 5rem 0.5rem;
+    }
+
+    .portfolio-header h1 {
+        font-size: 2rem;
+    }
+
+    .portfolio-header p {
+        font-size: 1rem;
+        padding: 0 0.5rem;
     }
 }
