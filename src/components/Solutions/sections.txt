@@ -1,0 +1,288 @@
+.solutions-grid {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #1a1a1a 0%, #202333 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    margin-top: 120px;
+    width: 100vw;
+}
+
+/* Replace circular background with irregular shape */
+.solutions-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(41, 98, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(255, 41, 117, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(126, 87, 194, 0.08) 0%, transparent 55%),
+        linear-gradient(135deg, #202333 0%, #1a1a1a 100%);
+    clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 85%,
+        85% 85%,
+        85% 100%,
+        60% 85%,
+        0% 85%
+    );
+    z-index: 0;
+    animation: gradientShift 15s ease-in-out infinite alternate;
+}
+
+/* Add floating shapes */
+.solutions-grid::after {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: linear-gradient(
+        45deg,
+        rgba(126, 87, 194, 0.08),
+        rgba(41, 98, 255, 0.08),
+        rgba(255, 41, 117, 0.08)
+    );
+    top: -10%;
+    right: -10%;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morphingBig 20s ease-in-out infinite;
+    z-index: 0;
+    filter: blur(30px);
+}
+
+@keyframes morphing {
+    0% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+    25% {
+        border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+    }
+    50% {
+        border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+    }
+    75% {
+        border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+    }
+    100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes morphingBig {
+    0% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        transform: rotate(0deg) scale(1);
+    }
+    25% {
+        border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+        transform: rotate(3deg) scale(1.1);
+    }
+    50% {
+        border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+        transform: rotate(-3deg) scale(1.15);
+    }
+    75% {
+        border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+        transform: rotate(5deg) scale(1.1);
+    }
+    100% {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.solutions-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #ffffff;
+}
+
+.solutions-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.solution-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: auto;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.solution-card.large {
+    grid-column: span 2;
+}
+
+.solution-card.medium {
+    grid-column: span 1;
+    grid-row: span 2;
+    min-height: 400px;
+}
+
+.solution-card.small {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 200px;
+}
+
+.solution-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2),
+                0 0 30px rgba(126, 87, 194, 0.1),
+                0 0 50px rgba(41, 98, 255, 0.1);
+}
+
+.solution-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.solution-card-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.solution-description {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.solution-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.solution-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.solution-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.solution-overlay svg {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.solution-card:hover .solution-image img {
+    transform: scale(1.05);
+}
+
+.solution-card:hover .solution-overlay {
+    opacity: 1;
+}
+
+/* Adjust card heights based on size */
+.solution-card.large .solution-image {
+    height: 250px;
+}
+
+.solution-card.medium .solution-image {
+    height: 200px;
+}
+
+.solution-card.small .solution-image {
+    height: 180px;
+}
+
+@media (max-width: 1024px) {
+    .solutions-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .solution-card.large {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .solutions-grid {
+        padding: 3rem 1rem;
+    }
+
+    .solutions-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .solution-card {
+        min-height: auto;
+        padding: 1.5rem;
+    }
+
+    .solutions-title {
+        font-size: 2rem;
+    }
+
+    .solution-card.large,
+    .solution-card.medium,
+    .solution-card.small {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        min-height: auto;
+    }
+
+    .solution-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .solution-card-title {
+        font-size: 1.25rem;
+    }
+
+    .solution-description {
+        font-size: 0.9rem;
+    }
+}

@@ -1,64 +1,48 @@
 import React from 'react';
-import Button from '../Button/Button';
-import monitorImage from '../../assets/one.svg';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import heroBackground from '../../assets/saph1.jpg';
 import './HeroSection.css';
+import PartnerStrip from '../PartnerStrip/PartnerStrip';
 
 const HeroSection = () => {
-    const scrollToSection = (id) => {
-        const element = document.getElementById(id);
-        if (!element) return;
-
-        const navbar = document.querySelector('.navbar');
-        const banner = document.querySelector('.contact-banner');
-        const offset = (navbar?.offsetHeight || 0) + (banner?.offsetHeight || 0) + 20;
-
-        window.scrollTo({
-            top: element.offsetTop - offset,
-            behavior: 'smooth'
-        });
-    };
-
     return (
         <section className="hero-section">
-            <div className="hero-container">
-                <div className="hero-content">
-                    <div className="hero-tagline">Unleash Your Custom Solutions</div>
-                    <h1 className="hero-title">Empowering Businesses</h1>
-                    <p className="hero-text">
-                        At our software company, we specialize in crafting custom solutions that cater to the
-                        unique needs of your business...
-                    </p>
-                    <div className="hero-buttons">
-                        <Button 
-                            variant="primary" 
-                            className="hero-btn"
-                            onClick={() => scrollToSection('intro')}
-                        >
-                            Get Started
-                        </Button>
-                        <Button 
-                            variant="secondary" 
-                            className="hero-btn"
-                            onClick={() => scrollToSection('solutions')}
-                        >
-                            Learn More
-                        </Button>
-                    </div>
-                </div>
-
-                <div className="hero-visual">
-                    <div className="device-display">
-                        <div className="hexagon-container">
-                            <div className="hexagon hexagon-1"></div>
-                            <div className="hexagon hexagon-2"></div>
-                            <div className="hexagon hexagon-3"></div>
-                        </div>
-                        <div className="devices">
-                            <img src={monitorImage} alt="Monitor display" className="monitor-device" height={500} />
-                        </div>
-                    </div>
+            {/* <div className='blur-overlay'></div>     */}
+            <div className="hero-background" style={{ backgroundImage: `url(${heroBackground})` }}>
+                <div className="hero-overlay"></div>
+                <div className="hexagon-overlay">
+                    <div className="hexagon hex1"></div>
+                    <div className="hexagon hex2"></div>
+                    <div className="hexagon hex3"></div>
+                    <div className="hexagon hex4"></div>
+                    <div className="hexagon hex5"></div>
                 </div>
             </div>
+            <div className="hero-content">
+                <h1 className="hero-title">Saphire Dynamic Solutions</h1>
+                <p className="hero-description">
+                    Transforming businesses through innovative technology solutions and 
+                    strategic digital advancement
+                </p>
+                <Link to="/about" className="hero-button">About Us</Link>
+            </div>
+            <div className="partner-strip-container">
+                <h4>Trusted by Industry Leaders</h4>
+                <PartnerStrip />
+            </div>
+
+            <motion.div 
+                className="scroll-indicator"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 2, duration: 0.6 }}
+            >
+                <div className="mouse">
+                    <div className="wheel"></div>
+                </div>
+                <div className="scroll-text">Scroll to explore</div>
+            </motion.div>
         </section>
     );
 };

@@ -2,12 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaCode, FaMobile, FaCloud, FaPalette, FaBullhorn, FaGraduationCap } from 'react-icons/fa';
 import servicesData from '../../data/services.json';
-import two from '../../assets/laptop3.jpg';
-import three from '../../assets/cloud1.jpg';
-import four from '../../assets/app1.jpg';
-import five from '../../assets/graphic1.jpg';
-import six from '../../assets/marketing1.jpg';
-import seven from '../../assets/training1.jpg';
+import two from '../../assets/web1.jpg';
+import three from '../../assets/cloud2.jpg';
+import four from '../../assets/app2.jpg';
+import five from '../../assets/graphics2.jpg';
+import six from '../../assets/digital-marketing-1.jpg';
+import seven from '../../assets/training 2.jpg';
 import './IntroSection.css';
 
 const IntroSection = () => {
@@ -37,11 +37,11 @@ const IntroSection = () => {
     return (
         <section id="intro" className="intro-section fade-in-section">
             <div className="intro-header">
-                <h2>About Us</h2>
+                {/* <h2>About Us</h2> */}
                 <h3>What We Do</h3>
                 <p className="intro-description">
                     Saphire Dynamic Solutions Limited is an Information and Communication 
-                    Technology company delivering cutting-edge digital solutions.
+                    Technology company delivering cutting-edge digital services.
                 </p>
             </div>
 
@@ -84,7 +84,7 @@ const IntroSection = () => {
             <div className="intro-footer">
                 <p>
                     Whether you're a startup, small business, or enterprise, we have 
-                    the expertise and resources to take your digital presence to the next level.
+                    the expertise and resources to take your business to the next level.
                 </p>
                 <button 
                     className="explore-btn"

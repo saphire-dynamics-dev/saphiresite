@@ -142,7 +142,259 @@
     color: white;
   }
 
+  .principles-section {
+    position: relative;
+    padding: 6rem 2rem;
+    overflow: hidden;
+    background: #ffffff;
+}
 
+.principles-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.bg-shape {
+    position: absolute;
+    background: linear-gradient(45deg, rgba(126, 87, 194, 0.03), rgba(41, 98, 255, 0.03));
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.shape1 {
+    width: 900px;
+    height: 900px;
+    top: -20%;
+    left: -10%;
+    animation: float 20s infinite alternate;
+}
+
+.shape2 {
+    width: 700px;
+    height: 700px;
+    bottom: -30%;
+    right: -10%;
+    animation: float 15s infinite alternate-reverse;
+}
+
+.principles-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.principles-text {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.principles-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.principles-title span {
+    color: #4A90E2;
+    -webkit-text-fill-color: #4A90E2;
+}
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.principle-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.principle-icon {
+    font-size: 2.5rem;
+    color: #4A90E2;
+    margin-bottom: 1.5rem;
+}
+
+.principle-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+}
+
+.principle-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.principles-showcase {
+    position: relative;
+    text-align: center;
+}
+
+.showcase-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.showcase-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+}
+
+.explore-button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    color: white;
+    background: #1a1a1a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.principles-new {
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.principles-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.gradient-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.05;
+}
+
+.shape1 {
+    width: 600px;
+    height: 600px;
+    background: linear-gradient(135deg, #4A90E2, #50C878);
+    top: -200px;
+    left: -200px;
+    animation: float 20s infinite alternate;
+}
+
+.shape2 {
+    width: 800px;
+    height: 800px;
+    background: linear-gradient(135deg, #FF6B6B, #9B59B6);
+    bottom: -300px;
+    right: -300px;
+    animation: float 25s infinite alternate-reverse;
+}
+
+.principles-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.principles-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.principles-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.principles-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.principle-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.icon-wrapper span {
+    font-size: 1.5rem;
+}
+
+.principle-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #1a1a1a;
+}
+
+.principle-card p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, 20px); }
+}
+
+@media (max-width: 768px) {
+    .principles-new {
+        padding: 4rem 1rem;
+    }
+
+    .principles-header h2 {
+        font-size: 2rem;
+    }
+
+    .principles-grid {
+        gap: 1rem;
+    }
+}
   
   /* Media query for desktop */
   @media (min-width: 768px) {
@@ -158,3 +410,94 @@
       width: 50%;
     }
   }
+
+.apple-principles {
+    padding: 8rem 2rem;
+    background: #fbfbfd;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.principles-header {
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.principles-header h2 {
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.003em;
+}
+
+.principles-header p {
+    font-size: 1.5rem;
+    color: #86868b;
+    font-weight: 400;
+}
+
+.principles-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.principle-item {
+    text-align: left;
+    padding: 2rem;
+}
+
+.principle-item h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 1rem;
+    letter-spacing: -0.003em;
+}
+
+.principle-emphasis {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    /* Removed the gradient background */
+    /* Added transition for smooth color changes */
+    transition: color 0.3s ease;
+}
+
+.principle-description {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #86868b;
+}
+
+@media (max-width: 1024px) {
+    .principles-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .apple-principles {
+        padding: 6rem 1.5rem;
+    }
+
+    .principles-header h2 {
+        font-size: 2.5rem;
+    }
+
+    .principles-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .principle-emphasis {
+        font-size: 2rem;
+    }
+}

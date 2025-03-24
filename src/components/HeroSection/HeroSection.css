@@ -1,15 +1,58 @@
 /* src/components/HeroSection/HeroSection.css */
 .hero-section {
     position: relative;
-    min-height: 100vh;
+    height: calc(100vh - 30px);
+    margin-top: 30px;
     display: flex;
     align-items: center;
-    /* background: linear-gradient(90deg, #fff 50%, #222 50%); */
+    justify-content: center;
     overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     width: 100vw;
-  }
-  
-  .hero-container {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* background: linear-gradient(90deg, #fff 50%, #222 50%); */
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.blur-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.4) 100%
+    );
+    backdrop-filter: blur(8px);
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(16px);
+}
+
+.hero-container {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -17,97 +60,144 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-  
-  .hero-content {
-    width: 45%;
-    z-index: 1;
-  }
-  
-  .hero-tagline {
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    padding: 0 2rem;
+    text-align: center;
+    color: white;
+}
+
+.hero-tagline {
     font-size: var(--font-size-md);
     color: var(--gray-text);
     margin-bottom: var(--spacing-sm);
-  }
-  
-  .hero-title {
-    font-size: var(--font-size-5xl);
+}
+
+.hero-title {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-size: 4.5rem;
     font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: var(--spacing-lg);
-    color: var(--primary-color);
-  }
-  
-  .hero-text {
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    /* text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); */
+    line-height: 1.2;
+    max-width: 1200px;
+    text-transform: capitalize;
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInDown 1s ease-out;
+}
+
+.hero-description {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    animation: fadeInUp 1s ease-out 0.3s;
+    animation-fill-mode: both;
+}
+
+.hero-text {
     font-size: var(--font-size-lg);
     color: var(--gray-text);
     margin-bottom: var(--spacing-xl);
     max-width: 500px;
-  }
-  
-  .hero-buttons {
+}
+
+.hero-buttons {
     display: flex;
     gap: var(--spacing-md);
-  }
-  
-  .hero-btn {
+}
+
+.hero-btn {
     padding: 0.75rem 1.5rem;
-  }
-  
-  .hero-visual {
+}
+
+.hero-button {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    color: white;
+    background: transparent;
+    border: 2px solid rgba(233, 104, 5, 0.8) ;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    /* background: white; */
+    color: white;
+    transform: translateY(-2px);
+    border: 2px solid white;
+}
+
+.hero-visual {
     width: 50%;
     position: relative;
     z-index: 1;
-  }
-  
-  .device-display {
+}
+
+.device-display {
     position: relative;
     height: 500px;
-  }
-  
-  .hexagon-container {
+}
+
+.hexagon-container {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     z-index: 0;
-  }
-  
-  .hexagon {
+}
+
+.hexagon {
     position: absolute;
     width: 100px;
     height: 110px;
     background-color: #333;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  }
-  
-  .hexagon-1 {
+}
+
+.hexagon-1 {
     top: 20%;
     left: 10%;
     transform: scale(0.7);
-  }
-  
-  .hexagon-2 {
+}
+
+.hexagon-2 {
     top: 50%;
     left: 40%;
     transform: scale(1.2);
-  }
-  
-  .hexagon-3 {
+}
+
+.hexagon-3 {
     top: 30%;
     right: 5%;
     transform: scale(0.9);
-  }
-  
-  .devices {
+}
+
+.devices {
     position: relative;
     width: 100%;
     height: 100%;
     z-index: 1; /* Ensure devices appear above hexagons */
-  }
-  
-  .monitor-device {
+}
+
+.monitor-device {
     position: absolute;
     right: 0;
     top: 10%;
@@ -116,9 +206,9 @@
     object-fit: contain;
     z-index: 2;
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
-  }
-  
-  .laptop-device {
+}
+
+.laptop-device {
     position: absolute;
     right: 20%;
     bottom: 15%;
@@ -127,27 +217,27 @@
     object-fit: contain;
     z-index: 1;
     filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
-  }
-  
- /* Carousel Styles */
+}
+
+/* Carousel Styles */
 .carousel-container {
     width: 90%;
     max-width: 1800px;
     margin: 120px auto 40px; /* Increased top margin from 80px to 120px */
     position: relative;
     padding: 0;
-  }
-  
-  .carousel-wrapper {
+}
+
+.carousel-wrapper {
     width: 100%;
     position: relative;
     overflow: hidden;
     border-radius: 20px; /* Increased from 12px for better look at larger size */
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Key change: Stationary blur overlay that doesn't move */
-  .stationary-blur-overlay {
+}
+
+/* Key change: Stationary blur overlay that doesn't move */
+.stationary-blur-overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -158,31 +248,31 @@
     border-radius: 20px; /* Match wrapper's border-radius */
     z-index: 2; /* Above images but below text */
     pointer-events: none; /* Allow clicks to pass through */
-  }
-  
-  .carousel-track {
+}
+
+.carousel-track {
     display: flex;
     transition: transform 0.6s ease;
     width: 100%;
     position: relative;
     z-index: 1; /* Below the overlay */
-  }
-  
-  .carousel-slide {
+}
+
+.carousel-slide {
     min-width: 100%;
     flex: 1 0 100%;
     position: relative;
-  }
-  
-  .carousel-image {
+}
+
+.carousel-image {
     width: 100%;
     height: 500px; /* Increased from 400px */
     object-fit: cover;
     display: block;
-  }
-  
-  /* Text overlay positioned above the stationary blur */
-  .carousel-text-wrapper {
+}
+
+/* Text overlay positioned above the stationary blur */
+.carousel-text-wrapper {
     position: absolute;
     top: 0;
     left: 0;
@@ -193,9 +283,9 @@
     justify-content: center;
     z-index: 3; /* Above the blur overlay */
     pointer-events: none; /* Allow clicks to pass through */
-  }
-  
-  .carousel-text-content {
+}
+
+.carousel-text-content {
     padding: 20px;
     max-width: 80%;
     text-align: center;
@@ -206,38 +296,38 @@
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-  
-  .carousel-text-content.visible {
+}
+
+.carousel-text-content.visible {
     opacity: 1;
     transform: translateY(0);
-  }
-  
-  .carousel-text-content h2 {
+}
+
+.carousel-text-content h2 {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  }
-  
-  .carousel-text-content p {
+}
+
+.carousel-text-content p {
     font-size: 1.2rem;
     line-height: 1.6;
     max-width: 600px;
     margin: 0 auto;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  }
-  
-  .carousel-dots {
+}
+
+.carousel-dots {
     display: flex;
     justify-content: center;
     margin-top: 16px;
     gap: 8px;
     position: relative;
     z-index: 4; /* Above everything else so they're clickable */
-  }
-  
-  .carousel-dot {
+}
+
+.carousel-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -246,77 +336,114 @@
     padding: 0;
     cursor: pointer;
     transition: background-color 0.3s;
-  }
-  
-  .carousel-dot.active {
+}
+
+.carousel-dot.active {
     background-color: #6366f1;
-  }
-  
-  @media (max-width: 1023px) {
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(20px, 20px) rotate(5deg);
+    }
+    50% {
+        transform: translate(-10px, 30px) rotate(-5deg);
+    }
+    75% {
+        transform: translate(-20px, 10px) rotate(3deg);
+    }
+}
+
+@media (max-width: 1023px) {
     .hero-container {
-      flex-direction: column;
-      text-align: center;
+        flex-direction: column;
+        text-align: center;
     }
-    
+
     .hero-content {
-      width: 100%;
-      margin-bottom: var(--spacing-3xl);
+        width: 100%;
+        margin-bottom: var(--spacing-3xl);
     }
-    
+
     .hero-text {
-      margin: 0 auto var(--spacing-xl);
+        margin: 0 auto var(--spacing-xl);
     }
-    
+
     .hero-buttons {
-      justify-content: center;
+        justify-content: center;
     }
-    
+
     .hero-visual {
-      width: 100%;
+        width: 100%;
     }
-    
+
     .device-display {
-      height: 400px;
+        height: 400px;
     }
-    
+
     .monitor-device {
-      width: 400px; /* Adjusted for tablet view */
+        width: 400px; /* Adjusted for tablet view */
     }
-  }
-  
-  @media (max-width: 767px) {
+}
+
+@media (max-width: 767px) {
     .hero-section {
-      background: #fff;
+        background: #fff;
     }
-    
+
     .hero-title {
-      font-size: var(--font-size-4xl);
+        font-size: var(--font-size-4xl);
     }
-    
+
     .device-display {
-      height: 300px;
+        height: 300px;
     }
-    
+
     .monitor-device {
-      width: 320px; /* Adjusted for mobile view */
-      right: 50%;
-      transform: translateX(50%);
-      top: 5%;
+        width: 320px; /* Adjusted for mobile view */
+        right: 50%;
+        transform: translateX(50%);
+        top: 5%;
     }
-    
+
     .laptop-device {
-      width: 220px;
-      right: 50%;
-      transform: translateX(40%);
+        width: 220px;
+        right: 50%;
+        transform: translateX(40%);
     }
 
     .carousel-container {
         width: 95%;
         margin: 100px auto 30px;
     }
-  }
+}
 
-  @media (max-width: 768px) {
+@media (max-width: 768px) {
     .hero-section {
         min-height: auto;
         padding: 6rem 1rem 2rem;
@@ -334,6 +461,13 @@
 
     .hero-title {
         font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        padding: 0 1rem;
     }
 
     .hero-visual {
@@ -345,4 +479,160 @@
         width: 100%;
         max-width: 350px;
     }
-  }
+}
+
+/* New hexagon styles */
+.hexagon-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hexagon {
+    position: absolute;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    opacity: 0.1;
+    transition: all 0.5s ease;
+}
+
+.hex1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    left: -50px;
+    background: linear-gradient(45deg, #4158D0, #C850C0);
+    animation: float 20s infinite ease-in-out;
+}
+
+.hex2 {
+    width: 300px;
+    height: 300px;
+    top: 40%;
+    right: -50px;
+    background: linear-gradient(45deg, #00DBDE, #FC00FF);
+    animation: float 15s infinite ease-in-out reverse;
+}
+
+.hex3 {
+    width: 250px;
+    height: 250px;
+    bottom: -50px;
+    left: 30%;
+    background: linear-gradient(45deg, #0093E9, #80D0C7);
+    animation: float 18s infinite ease-in-out;
+}
+
+.hex4 {
+    width: 200px;
+    height: 200px;
+    top: 20%;
+    left: 20%;
+    background: linear-gradient(45deg, #08AEEA, #2AF598);
+    animation: float 12s infinite ease-in-out reverse;
+}
+
+.hex5 {
+    width: 350px;
+    height: 350px;
+    bottom: 10%;
+    right: 20%;
+    background: linear-gradient(45deg, #FEE140, #FA709A);
+    animation: float 25s infinite ease-in-out;
+}
+
+/* Add blur to hexagons on hover */
+.hexagon:hover {
+    opacity: 0.15;
+    filter: blur(5px);
+}
+
+@media (max-width: 768px) {
+    .hexagon {
+        opacity: 0.07;
+        transform: scale(0.7);
+    }
+}
+
+.partner-strip-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+.partner-strip-container h4 {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+    .partner-strip-container {
+        padding: 1.5rem 0;
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50%; /* Position above partner strip */
+    right: 10px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+.mouse {
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgba(233, 104, 5, 0.8);
+    border-radius: 13px;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    animation: scrollWheel 2s infinite;
+}
+
+.scroll-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+@keyframes scrollWheel {
+    0% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, 15px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .scroll-indicator {
+        bottom: 80px;
+    }
+}

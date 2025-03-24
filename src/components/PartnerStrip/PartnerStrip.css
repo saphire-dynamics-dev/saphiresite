@@ -1,0 +1,120 @@
+.partner-strip {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    height: 80px;
+    z-index: 1; /* Reset z-index to default layer */
+}
+
+.partner-strip::before,
+.partner-strip::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.partner-strip::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.5), transparent);
+}
+
+.partner-strip::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(0,0,0,0.5), transparent);
+}
+
+.strip-content {
+    display: flex;
+    align-items: center;
+    animation: scrollStrip 40s linear infinite;
+    gap: 3rem;
+}
+
+.partner-logo {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 1.5rem;
+    text-decoration: none;
+}
+
+.partner-logo.large { 
+    width: 280px; /* Increased from 220px */
+    height: 85px; /* Increased from 65px */
+}
+
+.partner-logo.medium { 
+    width: 240px; /* Increased from 180px */
+    height: 75px; /* Increased from 55px */
+}
+
+.partner-logo.small { 
+    width: 200px; /* Increased from 160px */
+    height: 65px; /* Increased from 45px */
+}
+
+.partner-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.partner-tooltip {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.partner-logo:hover {
+    transform: translateY(-2px);
+}
+
+.partner-logo:hover img {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+.partner-logo:hover .partner-tooltip {
+    opacity: 1;
+    visibility: visible;
+    bottom: -25px;
+}
+
+@keyframes scrollStrip {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 768px) {
+    .partner-strip {
+        height: 60px; /* Increased from 50px */
+    }
+
+    .partner-logo {
+        flex: 0 0 160px; /* Increased from 120px */
+        height: 50px; /* Increased from 40px */
+    }
+}

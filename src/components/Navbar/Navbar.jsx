@@ -77,10 +77,16 @@ const Navbar = ({ setShowChatModal }) => {
     };
 
     const homeLinks = [
-        { id: 'solutions', title: 'Solutions' },
+        { id: 'principles', title: 'Our Principles' }, // Changed from 'solutions' to 'principles'
         { id: 'features', title: 'Features' },
-        { id: 'intro', title: 'About' },
-        { id: 'partners', title: 'Partners' }
+        { id: 'intro', title: 'Our Services' },
+        { id: 'vision', title: 'Our Vision' }
+    ];
+
+    const menuItems = [
+        { path: '/', label: 'Home' },
+        { path: '/about', label: 'About Us' },
+        { path: '/portfolio', label: 'Portfolio' }
     ];
 
     return (
@@ -88,7 +94,8 @@ const Navbar = ({ setShowChatModal }) => {
             <div className="nav-content">
                 <div className="navbar-logo">
                     <Link to="/">
-                        <img src={logo} alt="Apex Solutions" />
+                        {/* <img src={logo} alt="Apex Solutions" /> */}
+                        <h3>SAPHIRE</h3>
                     </Link>
                 </div>
 
@@ -99,6 +106,7 @@ const Navbar = ({ setShowChatModal }) => {
                 </div>
 
                 <div className={`nav-links ${isMobileMenuOpen ? 'active' : ''}`}>
+                    {/* Home Dropdown */}
                     <div className="nav-item dropdown">
                         <Link to="/" className="dropdown-trigger">Home</Link>
                         <div className="dropdown-menu">
@@ -114,6 +122,10 @@ const Navbar = ({ setShowChatModal }) => {
                         </div>
                     </div>
 
+                    {/* About Us Link */}
+                    <Link to="/about" className="nav-link about">About Us</Link>
+
+                    {/* Services Dropdown */}
                     <div className="nav-item dropdown">
                         <span className="dropdown-trigger">Services</span>
                         <div className="dropdown-menu">

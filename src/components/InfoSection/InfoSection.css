@@ -1,0 +1,112 @@
+.info-section {
+    padding: 8rem 2rem;
+    background: #fbfbfd;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-intro {
+    text-align: center;
+    margin-bottom: 6rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info-intro h2 {
+    font-size: 3.5rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.info-intro p {
+    font-size: 1.5rem;
+    color: #86868b;
+    line-height: 1.5;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    position: relative;
+}
+
+.info-block {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.info-block h3 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.info-block p {
+    font-size: 1.1rem;
+    color: #86868b;
+    line-height: 1.6;
+}
+
+.info-block.left {
+    grid-column: 2 / 6;
+    grid-row: 1;
+}
+
+.info-block.right {
+    grid-column: 8 / 12;
+    grid-row: 1;
+}
+
+.info-block.center {
+    grid-column: 4 / 10;
+    grid-row: 2;
+    margin-top: 4rem;
+}
+
+@media (max-width: 1024px) {
+    .info-block.left,
+    .info-block.right,
+    .info-block.center {
+        grid-column: 2 / 12;
+        grid-row: auto;
+        margin-top: 0;
+    }
+
+    .info-intro h2 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .info-section {
+        padding: 4rem 1.5rem;
+    }
+
+    .info-block.left,
+    .info-block.right,
+    .info-block.center {
+        grid-column: 1 / -1;
+    }
+}

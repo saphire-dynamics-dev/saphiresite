@@ -100,7 +100,7 @@ const Showcase = () => {
                     </div>
                 </div>
             </div>
-            <ImageStrip />
+            {/* <ImageStrip /> */}
         </section>
     );
 };

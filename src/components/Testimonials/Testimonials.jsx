@@ -1,64 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { FaQuoteRight, FaStar } from 'react-icons/fa';
 import './Testimonials.css';
-import { FaQuoteLeft } from 'react-icons/fa';
 
 const Testimonials = () => {
+    const [activeIndex, setActiveIndex] = useState(0);
+
     const testimonials = [
         {
-            id: 1,
-            text: "Saphire Dynamic Solutions transformed our business with their innovative web solutions. Their expertise and dedication to quality is unmatched.",
-            author: "John Doe",
-            position: "CEO, TechCorp"
-        },
-        {
-            id: 2,
-            text: "The team's attention to detail and technical expertise helped us achieve our digital transformation goals ahead of schedule.",
+            content: "Working with Saphire Dynamic Solutions was a game-changer for our business. Their technical expertise and innovative solutions exceeded our expectations.",
             author: "Sarah Johnson",
-            position: "CTO, Innovation Labs"
+            role: "CTO, TechCorp",
+            rating: 5
         },
         {
-            id: 3,
-            text: "Outstanding service and exceptional results. Their mobile app development skills have given us a competitive edge in the market.",
+            content: "Exceptional service and cutting-edge solutions. They helped us achieve our digital transformation goals ahead of schedule.",
             author: "Michael Chen",
-            position: "Founder, StartUp X"
+            role: "CEO, InnovateX",
+            rating: 5
+        },
+        {
+            content: "Their team's dedication to excellence and attention to detail made all the difference in our project's success.",
+            author: "Emma Thompson",
+            role: "Director, FutureScale",
+            rating: 5
         }
     ];
 
-    const [currentIndex, setCurrentIndex] = useState(0);
-
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setCurrentIndex(prev => (prev + 1) % testimonials.length);
-        }, 5000);
-        return () => clearInterval(timer);
-    }, [testimonials.length]);
-
     return (
-        <section className="testimonials-section fade-in-section">
-            <div className="testimonials-container">
-                <h2>What Our Clients Say</h2>
-                <div className="testimonials-carousel">
+        <section className="testimonials-simple">
+            <div className="testimonials-content">
+                <h2>Client Testimonials</h2>
+                <p className="subtitle">What our clients say about us</p>
+
+                <div className="testimonials-grid">
                     {testimonials.map((testimonial, index) => (
-                        <div 
-                            key={testimonial.id}
-                            className={`testimonial ${index === currentIndex ? 'active' : ''}`}
-                        >
-                            <FaQuoteLeft className="quote-icon" />
-                            <p className="testimonial-text">{testimonial.text}</p>
-                            <div className="testimonial-author">
-                                <h4>{testimonial.author}</h4>
-                                <p>{testimonial.position}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-                <div className="testimonial-dots">
-                    {testimonials.map((_, index) => (
-                        <button
+                        <motion.div
                             key={index}
-                            className={`dot ${index === currentIndex ? 'active' : ''}`}
-                            onClick={() => setCurrentIndex(index)}
-                        />
+                            className={`testimonial-card ${index === activeIndex ? 'active' : ''}`}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.2 }}
+                            onClick={() => setActiveIndex(index)}
+                        >
+                            <FaQuoteRight className="quote-icon" />
+                            <p>{testimonial.content}</p>
+                            
+                            <div className="testimonial-footer">
+                                <div className="author-details">
+                                    <h4>{testimonial.author}</h4>
+                                    <p>{testimonial.role}</p>
+                                </div>
+                                <div className="rating">
+                                    {[...Array(testimonial.rating)].map((_, i) => (
+                                        <FaStar key={i} />
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

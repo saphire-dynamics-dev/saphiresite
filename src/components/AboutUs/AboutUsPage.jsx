@@ -1,67 +1,61 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 import './AboutUsPage.css';
-import two from '../../assets/solutions1.jpg'
-import three from '../../assets/laptop5.jpg'
 
 const AboutUsPage = () => {
+    const principles = [
+        {
+            title: "Innovation",
+            description: "Pushing the boundaries of what's possible through cutting-edge technology solutions.",
+            emphasis: "Think different",
+            color: "rgba(233, 104, 5, 0.8)" // Orange color
+        },
+        {
+            title: "Excellence",
+            description: "Crafting solutions with uncompromising attention to detail and quality.",
+            emphasis: "Perfectly crafted",
+            color: "#0066cc" // Saphire blue
+        },
+        {
+            title: "Simplicity",
+            description: "Making complex technology beautifully simple and accessible.",
+            emphasis: "Simply powerful",
+            color: "#0066cc" // Saphire blue
+        }
+    ];
+
     return (
-        <section id="about" className="about-section">
-            <div className="about-container">
-                {/* Left Side Content */}
-                <div className="about-content">
-                    {/* <div className="about-subtitle">About Us</div> */}
+        <section className="apple-principles" id="principles">
+            <motion.div 
+                className="principles-header"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+            >
+                <h2>Our Principles</h2>
+                <p>The foundation of everything we do</p>
+            </motion.div>
 
-                    <h1 className="about-title">
-                        Discover Our <br />
-                        Principles
-                    </h1>
-
-                    <p className="about-description">
-                        At our software company, we pride ourselves on our ability to
-                        deliver custom solutions that address the specific challenges
-                        faced by businesses of all sizes.
-                    </p>
-
-                    <button className="explore-button">
-                        Explore Solutions
-                    </button>
-                </div>
-
-                {/* Right Side Image */}
-                <div className="about-image-container">
-                    <div className="image-wrapper">
-                        <img
-                            src={two}
-                            alt="Laptop with interface"
-                            className="laptop-image"
-                        />
-
-                        {/* Floating Elements */}
-                        <div className="floating-element mic-icon">
-                            <div className="icon-content">🎙️</div>
-                        </div>
-
-                        <div className="floating-element d-icon">
-                            <div className="icon-content">D</div>
-                        </div>
-
-                        <div className="floating-element c-icon">
-                            <div className="icon-content">C</div>
-                        </div>
-
-                        <div className="floating-element r-icon">
-                            <div className="icon-content">R</div>
-                        </div>
-
-                        <div className="floating-element g-icon">
-                            <div className="icon-content">G</div>
-                        </div>
-                    </div>
-                </div>
+            <div className="principles-container">
+                {principles.map((principle, index) => (
+                    <motion.div
+                        key={index}
+                        className="principle-item"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: index * 0.2 }}
+                    >
+                        <h3>{principle.title}</h3>
+                        <p 
+                            className="principle-emphasis"
+                            style={{ color: principle.color }}
+                        >
+                            {principle.emphasis}
+                        </p>
+                        <p className="principle-description">{principle.description}</p>
+                    </motion.div>
+                ))}
             </div>
-            
-            {/* Auto-scrolling Carousel */}
-            
         </section>
     );
 };

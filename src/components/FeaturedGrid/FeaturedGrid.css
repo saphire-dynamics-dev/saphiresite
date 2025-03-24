@@ -88,13 +88,13 @@
 .image-box.primary {
     grid-column: 5 / 9;
     grid-row: 3 / 6;
-    background: url('../../assets/laptop3.jpg') center/cover;
+    background: url('../../assets/inspo1.jpg') center/cover;
 }
 
 .image-box.secondary {
     grid-column: 9 / 12;
     grid-row: 4 / 7;
-    background: url('../../assets/laptop5.jpg') center/cover;
+    background: url('../../assets/bo1.jpg') center/cover;
 }
 
 .overlay {

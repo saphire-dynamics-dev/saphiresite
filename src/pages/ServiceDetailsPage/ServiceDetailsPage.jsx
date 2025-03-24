@@ -2,11 +2,33 @@ import React, { useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { FaArrowLeft, FaCheck, FaIndustry, FaTools, FaListAlt } from 'react-icons/fa';
 import './ServiceDetailsPage.css';
+// Import new images
+import web from '../../assets/web1.jpg';
+import cloud from '../../assets/cloud2.jpg';
+import app from '../../assets/app2.jpg';
+import graphics from '../../assets/graphics2.jpg';
+import marketing from '../../assets/digital-marketing-1.jpg';
+import training from '../../assets/training 2.jpg';
 
 const ServiceDetailsPage = () => {
     const { serviceId } = useParams();
     const location = useLocation();
     const service = location.state?.serviceData;
+
+    // Image mapping object
+    const imageMap = {
+        'laptop3.jpg': web,
+        'cloud1.jpg': cloud,
+        'app1.jpg': app,
+        'graphic1.jpg': graphics,
+        'marketing1.jpg': marketing,
+        'training1.jpg': training
+    };
+
+    // Update image path if serviceData exists
+    if (service) {
+        service.image = imageMap[service.imagePath];
+    }
 
     useEffect(() => {
         window.scrollTo(0, 0);

@@ -1,11 +1,13 @@
 .contact-banner {
-    background: #1a1a1a;
-    color: white;
+    background: linear-gradient(90deg, #202333 0%, #1a1a1a 100%);
+    color: rgba(255, 255, 255, 0.9);
     padding: 0.5rem 0;
     position: fixed;
     width: 100%;
     top: 0;
     z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
 }
 
 .banner-content {
@@ -23,16 +25,20 @@
 }
 
 .contact-info a {
-    color: white;
+    color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    transition: opacity 0.3s ease;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
 }
 
 .contact-info a:hover {
-    opacity: 0.8;
+    color: #ffffff;
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
 @media (max-width: 768px) {

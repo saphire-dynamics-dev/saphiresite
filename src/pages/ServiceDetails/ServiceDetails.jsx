@@ -7,7 +7,7 @@ const serviceData = {
   webdev: {
     title: 'Web Development',
     description: 'Custom web solutions built with modern technologies',
-    image: '/images/webdev.jpg',
+    image: '/images/web1.jpg',
     features: [
       'Responsive Design',
       'Modern Frameworks',

@@ -11,6 +11,8 @@ import Showcase from "../../components/Showcase/Showcase";
 import Footer from "../../components/Footer/Footer";
 import Contact from "../../components/Contact/Contact";
 import Testimonials from "../../components/Testimonials/Testimonials";
+import Newsletter from "../../components/Newsletter/Newsletter";
+import VisionSection from '../../components/VisionSection/VisionSection';
 
 const HomePage = ({ showChatModal, setShowChatModal }) => {
     useEffect(() => {
@@ -29,13 +31,15 @@ const HomePage = ({ showChatModal, setShowChatModal }) => {
         <div className="home-page">
             <Navbar setShowChatModal={setShowChatModal} />
             <HeroSection />
-            <IntroSection />
-            <Solutions />
             <FeaturedGrid />
-            <Testimonials />
             <AboutUsPage />
-            <Partners />
-            <Showcase />
+            {/* <Solutions /> */}
+            <IntroSection />
+            <VisionSection />
+            <Testimonials />
+            <Newsletter />
+            {/* <Showcase /> */}
+            {/* <Partners /> */}
             <Contact showModal={showChatModal} setShowModal={setShowChatModal} />
             <Footer />
         </div>
