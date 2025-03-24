@@ -101,12 +101,45 @@
 
 @media (max-width: 768px) {
     .info-section {
-        padding: 4rem 1.5rem;
+        padding: 4rem 1rem;
     }
 
     .info-block.left,
     .info-block.right,
     .info-block.center {
         grid-column: 1 / -1;
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        width: calc(100% - 2rem);
+        margin: 0 auto;
+    }
+
+    .info-block h3 {
+        font-size: 1.5rem;
+    }
+
+    .info-block p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .info-section {
+        padding: 3rem 0.5rem;
+    }
+
+    .info-block.left,
+    .info-block.right,
+    .info-block.center {
+        padding: 1.25rem;
+        margin: 0 0.5rem;
+    }
+
+    .info-grid {
+        width: calc(100% - 1rem);
     }
 }
