@@ -147,7 +147,7 @@ const Navbar = ({ setShowChatModal }) => {
                             ))}
                         </div>
                     </div>
-                    <Link to="/portfolio" className="nav-link">Portfolio</Link>
+                    <Link to="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="nav-link">Portfolio</Link>
                     <button className="contact-btn" onClick={handleContactClick}>
                         Contact Us
                     </button>
