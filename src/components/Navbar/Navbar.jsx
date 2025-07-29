@@ -98,7 +98,7 @@ const Navbar = ({ setShowChatModal }) => {
             <div className="nav-content">
                 <div className="navbar-logo">
                     <Link to="/">
-                        {/* <img src={logo} alt="Apex Solutions" /> */}
+                         <img src='/logo2.png' alt="Apex Solutions" /> 
                         <h3>SAPHIRE</h3>
                     </Link>
                 </div>

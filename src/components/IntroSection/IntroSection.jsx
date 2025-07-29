@@ -8,6 +8,7 @@ import four from '../../assets/app2.jpg';
 import five from '../../assets/graphics2.jpg';
 import six from '../../assets/digital-marketing-1.jpg';
 import seven from '../../assets/training 2.jpg';
+import eight from '../../assetsPortfolio/4.jpeg';
 import './IntroSection.css';
 
 const IntroSection = () => {
@@ -26,7 +27,7 @@ const IntroSection = () => {
         'app1.jpg': four,
         'graphic1.jpg': five,
         'marketing1.jpg': six,
-        'training1.jpg': seven
+        'training1.jpg': eight
     };
 
     const services = servicesData.services.map(service => ({
