@@ -26,10 +26,10 @@ const ChatModal = ({ isOpen, onClose }) => {
                 <p>Get in touch with us through any of these channels:</p>
                 <div className="contact-options">
                     <a href="mailto:info@saphiredynamic.com" className="contact-option">
-                        Email: info@saphiredynamic.com
+                        Email: info@saphiredynamicsolutions.com.ng
                     </a>
                     <a href="tel:+2348069595959" className="contact-option">
-                        Phone: +234 806 959 5959
+                        Phone: +234 90 3276 3432
                     </a>
                 </div>
             </motion.div>

@@ -9,6 +9,7 @@ import app from '../../assets/app2.jpg';
 import graphics from '../../assets/graphics2.jpg';
 import marketing from '../../assets/digital-marketing-1.jpg';
 import training from '../../assets/training 2.jpg';
+import eight from '../../assetsPortfolio/4.jpeg';
 
 const ServiceDetailsPage = () => {
     const { serviceId } = useParams();
@@ -22,7 +23,7 @@ const ServiceDetailsPage = () => {
         'app1.jpg': app,
         'graphic1.jpg': graphics,
         'marketing1.jpg': marketing,
-        'training1.jpg': training
+        'training1.jpg': eight
     };
 
     // Update image path if serviceData exists
